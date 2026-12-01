@@ -83,6 +83,7 @@ content:
     path: src/content/projects
     view:
       fields: [title, company, featured, date, draft]
+      primary: title
       default:
         sort: date
         order: desc
