@@ -46,6 +46,7 @@ content:
     label: Companies
     type: collection
     path: src/content/companies
+    filename: "{primary}.md"
     view:
       fields: [name, location, workMode]
       primary: name
