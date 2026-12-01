@@ -1,7 +1,7 @@
 ---
 title: All Aboard Easyread Foundation
 role: Lead Unity Programmer & Development Manager
-company: All Aboard Learning Ltd
+company: src/content/companies/2026-12-01-all-aboard-learning.md
 date: 2023-06-01
 draft: false
 featured: false
