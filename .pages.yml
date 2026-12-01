@@ -1,0 +1,150 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  # 1. Editable Sidebar, Bio & Resume
+  - name: settings
+    label: Site Settings
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: name
+        label: Full Name
+        type: string
+        required: true
+      - name: role
+        label: Role / Headline
+        type: string
+        required: true
+      - name: bio
+        label: Short Bio (2 lines)
+        type: text
+      - name: avatar
+        label: Avatar Image
+        type: image
+      - name: sidebarBg
+        label: Sidebar Background Image
+        type: image
+      - name: resumePdf
+        label: Resume PDF
+        type: file
+        options:
+          extensions: [pdf]
+      - name: email
+        label: Contact Email
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: github
+        label: GitHub URL
+        type: string
+
+  # 2. All Projects (Featured Bento + Filterable Archive + Tech Demos)
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    view:
+      fields: [title, company, featured, date, draft]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: role
+        label: Your Role
+        type: string
+        required: true
+      - name: company
+        label: Studio / Company
+        type: string
+        required: true
+      - name: date
+        label: Release / Start Date
+        type: date
+        description: Used for sorting in the Archive / Everything section
+      - name: draft
+        label: Draft (Hide from live site)
+        type: boolean
+        default: false
+      - name: featured
+        label: Show in Featured Bento Grid
+        type: boolean
+        default: false
+      - name: bentoSize
+        label: Bento Tile Size (Featured only)
+        type: select
+        default: "1x1"
+        options:
+          values:
+            - value: "2x2"
+              label: "Large (2x2)"
+            - value: "2x1"
+              label: "Wide (2x1)"
+            - value: "1x1"
+              label: "Standard (1x1)"
+      - name: order
+        label: Custom Order (Optional)
+        type: number
+        description: Lower numbers appear first in Featured, and act as a tie-breaker in Archive
+      - name: metricBadge
+        label: Standout Metric / Badge
+        type: string
+        description: "e.g., 70% App Size Cut, Unity Team Lead, 3D/AR Simulation"
+      - name: summary
+        label: 1-Line Hook
+        type: text
+        description: Shown on cards and at the top of the project modal
+      - name: tags
+        label: Filter Tags
+        type: select
+        options:
+          multiple: true
+          values:
+            - Unity
+            - EdTech
+            - 3D / AR / VR
+            - Porting
+            - LiveOps
+            - Mobile
+            - Console / STB
+            - Tech Demo
+      - name: platforms
+        label: Platforms / Tech Stack
+        type: string
+        list: true
+        description: "e.g., iOS, Android, Nintendo DS, C#, Unity"
+      - name: coverImage
+        label: Cover Image
+        type: image
+        required: true
+      - name: gallery
+        label: Modal Screenshot Gallery
+        type: image
+        options:
+          multiple: true
+      - name: videoUrl
+        label: Gameplay / Demo Video URL
+        type: string
+        description: Optional YouTube or MP4 link for the modal
+      - name: links
+        label: External Links (Store, Press, GitHub)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Button Label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+      - name: body
+        label: Full Write-Up (Key Contributions)
+        type: rich-text
