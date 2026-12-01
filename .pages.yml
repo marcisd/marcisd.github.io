@@ -46,7 +46,6 @@ content:
     label: Companies
     type: collection
     path: src/content/companies
-    filename: "{fields.name}"
     view:
       fields: [name, location, workMode]
       primary: name
@@ -82,7 +81,6 @@ content:
     label: Projects
     type: collection
     path: src/content/projects
-    filename: "{fields.title}"
     view:
       fields: [title, company, featured, date, draft]
       default:
