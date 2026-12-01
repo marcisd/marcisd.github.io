@@ -41,11 +41,48 @@ content:
         label: GitHub URL
         type: string
 
-  # 2. Projects
+  # 2. Companies / Studios
+  - name: companies
+    label: Companies
+    type: collection
+    path: src/content/companies
+    filename: "{fields.name}"
+    view:
+      fields: [name, location, workMode]
+      primary: name
+    fields:
+      - name: name
+        label: Company Name
+        type: string
+        required: true
+      - name: logo
+        label: Company Logo
+        type: image
+      - name: website
+        label: Website URL
+        type: string
+      - name: location
+        label: Location
+        type: string
+        description: "e.g., Wellington, NZ or Manila, PH"
+      - name: workMode
+        label: Work Setup
+        type: select
+        options:
+          values:
+            - On-site
+            - Hybrid
+            - Remote
+      - name: description
+        label: Short Studio Description
+        type: text
+
+  # 3. Projects
   - name: projects
     label: Projects
     type: collection
     path: src/content/projects
+    filename: "{fields.title}"
     view:
       fields: [title, company, featured, date, draft]
       default:
@@ -153,38 +190,3 @@ content:
       - name: body
         label: Full Write-Up (Key Contributions)
         type: rich-text
-
-# 3. Companies / Studios
-  - name: companies
-    label: Companies
-    type: collection
-    path: src/content/companies
-    view:
-      fields: [name, location, workMode]
-      primary: name
-    fields:
-      - name: name
-        label: Company Name
-        type: string
-        required: true
-      - name: logo
-        label: Company Logo
-        type: image
-      - name: website
-        label: Website URL
-        type: string
-      - name: location
-        label: Location
-        type: string
-        description: "e.g., Wellington, NZ or Manila, PH"
-      - name: workMode
-        label: Work Setup
-        type: select
-        options:
-          values:
-            - On-site
-            - Hybrid
-            - Remote
-      - name: description
-        label: Short Studio Description
-        type: text
