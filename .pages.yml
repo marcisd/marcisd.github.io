@@ -160,7 +160,7 @@ content:
     type: collection
     path: src/content/companies
     view:
-      fields: [name, location]
+      fields: [name, location, workMode]
       primary: name
     fields:
       - name: name
@@ -176,7 +176,15 @@ content:
       - name: location
         label: Location
         type: string
-        description: "e.g., Wellington, NZ or Oxford, UK / Manila, PH"
+        description: "e.g., Wellington, NZ or Manila, PH"
+      - name: workMode
+        label: Work Setup
+        type: select
+        options:
+          values:
+            - On-site
+            - Hybrid
+            - Remote
       - name: description
         label: Short Studio Description
         type: text
