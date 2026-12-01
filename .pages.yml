@@ -41,7 +41,7 @@ content:
         label: GitHub URL
         type: string
 
-  # 2. All Projects (Featured Bento + Filterable Archive + Tech Demos)
+  # 2. Projects
   - name: projects
     label: Projects
     type: collection
@@ -62,8 +62,13 @@ content:
         required: true
       - name: company
         label: Studio / Company
-        type: string
+        type: reference
         required: true
+        options:
+          collection: companies
+          search: "name"
+          value: "{path}"
+          label: "{name}"
       - name: date
         label: Release / Start Date
         type: date
@@ -148,3 +153,30 @@ content:
       - name: body
         label: Full Write-Up (Key Contributions)
         type: rich-text
+
+# 3. Companies / Studios
+  - name: companies
+    label: Companies
+    type: collection
+    path: src/content/companies
+    view:
+      fields: [name, location]
+      primary: name
+    fields:
+      - name: name
+        label: Company Name
+        type: string
+        required: true
+      - name: logo
+        label: Company Logo
+        type: image
+      - name: website
+        label: Website URL
+        type: string
+      - name: location
+        label: Location
+        type: string
+        description: "e.g., Wellington, NZ or Oxford, UK / Manila, PH"
+      - name: description
+        label: Short Studio Description
+        type: text
